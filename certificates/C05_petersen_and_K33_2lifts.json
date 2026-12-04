@@ -1,0 +1,8 @@
+{
+  "certificate_id": "C05",
+  "k33_all_minus_gauge_equivalent_to_balanced": true,
+  "k33_single_minus_det_nonzero": true,
+  "k33_single_minus_split_exact": true,
+  "title": "Bipartite Gauge-Triviality vs Frustrated 2-Lifts on K_{3,3}",
+  "verified": true
+}

@@ -1,0 +1,81 @@
+{
+  "all_64_factorizations_exact": true,
+  "balanced_signings": 8,
+  "certificate_id": "C04",
+  "frustrated_signings": 56,
+  "spectral_classes": [
+    {
+      "charpoly_signed": [
+        "0",
+        "-64",
+        "48",
+        "-12",
+        "1"
+      ],
+      "count": 8,
+      "det_signed_lap": "0",
+      "example_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "integer_eigenvalues": [
+        0,
+        4
+      ]
+    },
+    {
+      "charpoly_signed": [
+        "32",
+        "-72",
+        "48",
+        "-12",
+        "1"
+      ],
+      "count": 48,
+      "det_signed_lap": "32",
+      "example_signs": [
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "integer_eigenvalues": [
+        2,
+        4
+      ]
+    },
+    {
+      "charpoly_signed": [
+        "48",
+        "-80",
+        "48",
+        "-12",
+        "1"
+      ],
+      "count": 8,
+      "det_signed_lap": "48",
+      "example_signs": [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "integer_eigenvalues": [
+        2,
+        6
+      ]
+    }
+  ],
+  "spectral_classes_count": 3,
+  "title": "Exhaustive Bilu-Linial Census of All 64 Edge Signings of K_4",
+  "total_signings": 64,
+  "verified": true
+}

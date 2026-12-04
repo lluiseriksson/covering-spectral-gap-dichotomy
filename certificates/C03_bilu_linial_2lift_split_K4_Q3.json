@@ -1,0 +1,30 @@
+{
+  "certificate_id": "C03",
+  "charpoly_product_exact": true,
+  "lambda1_K4": 4,
+  "lambda1_Q3": 2,
+  "spectrum_K4": [
+    0,
+    4,
+    4,
+    4
+  ],
+  "spectrum_Q3": [
+    0,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    6
+  ],
+  "spectrum_signed_K4_minus": [
+    2,
+    2,
+    2,
+    6
+  ],
+  "title": "Bilu-Linial 2-Lift Spectral Split: K_4 -> 3-Cube Q_3",
+  "verified": true
+}

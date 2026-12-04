@@ -1,0 +1,21 @@
+{
+  "certificate_id": "C15",
+  "charpoly_std_2D_irrep": [
+    "0",
+    "-36",
+    "105",
+    "-112",
+    "54",
+    "-12",
+    "1"
+  ],
+  "cover_vertices": 18,
+  "deg_sgn": 3,
+  "deg_std_each": 6,
+  "deg_triv": 3,
+  "generators_noncommuting": true,
+  "group": "S_3 (order 6, non-Abelian)",
+  "peter_weyl_exact_charpoly_match": true,
+  "title": "Non-Abelian S_3 6-Sheeted Regular Covering & Exact Peter-Weyl Factorization",
+  "verified": true
+}

@@ -1,0 +1,57 @@
+{
+  "census": [
+    {
+      "b1": 0,
+      "graph": "P_4",
+      "k4q_collapse_bound": "N/A (trivial covers only)",
+      "m": 3,
+      "n": 4,
+      "uniform_finite_cover_gap": true
+    },
+    {
+      "b1": 0,
+      "graph": "K_{1,3}",
+      "k4q_collapse_bound": "N/A (trivial covers only)",
+      "m": 3,
+      "n": 4,
+      "uniform_finite_cover_gap": true
+    },
+    {
+      "b1": 1,
+      "graph": "C_4",
+      "k4q_collapse_bound": "6 / (4 * (2q^2 + 1)) -> 0",
+      "m": 4,
+      "n": 4,
+      "uniform_finite_cover_gap": false
+    },
+    {
+      "b1": 1,
+      "graph": "Paw",
+      "k4q_collapse_bound": "6 / (4 * (2q^2 + 1)) -> 0",
+      "m": 4,
+      "n": 4,
+      "uniform_finite_cover_gap": false
+    },
+    {
+      "b1": 2,
+      "graph": "Diamond",
+      "k4q_collapse_bound": "6 / (4 * (2q^2 + 1)) -> 0",
+      "m": 5,
+      "n": 4,
+      "uniform_finite_cover_gap": false
+    },
+    {
+      "b1": 3,
+      "graph": "K_4",
+      "k4q_collapse_bound": "6 / (4 * (2q^2 + 1)) -> 0",
+      "m": 6,
+      "n": 4,
+      "uniform_finite_cover_gap": false
+    }
+  ],
+  "certificate_id": "C10",
+  "cyclic_collapsing_gap": 4,
+  "title": "First-Betti-Number Dichotomy Census on All 6 Connected Graphs (n=4)",
+  "trees_uniform_gap": 2,
+  "verified": true
+}

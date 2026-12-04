@@ -1,0 +1,104 @@
+{
+  "all_verified": true,
+  "certificates": [
+    {
+      "certificate_id": "C01",
+      "file": "C01_fiber_pushforward_contraction.json",
+      "sha256": "34486f99a8b634b6bbdfeb75d149bc76b0ccd57afae5bc01cb34645a6ec21400",
+      "verified": true
+    },
+    {
+      "certificate_id": "C02",
+      "file": "C02_pullback_isometry_and_inclusion.json",
+      "sha256": "4706c438461072c30e513a60fa27889de2531068b93450aada53364a930569e7",
+      "verified": true
+    },
+    {
+      "certificate_id": "C03",
+      "file": "C03_bilu_linial_2lift_split_K4_Q3.json",
+      "sha256": "7e623cdc9a5c045088787c40617ef41c8670cd88c54ef76be0d83736d05fafc3",
+      "verified": true
+    },
+    {
+      "certificate_id": "C04",
+      "file": "C04_exhaustive_K4_64_signings_census.json",
+      "sha256": "7db537c4a99694018383c9454c391503d51b9454f2cd24db6dd87d65cbb957b5",
+      "verified": true
+    },
+    {
+      "certificate_id": "C05",
+      "file": "C05_petersen_and_K33_2lifts.json",
+      "sha256": "a0e9520962c3047e011f6c944b2a74a30a0e4fcb9da8b3169d4006a66d1904ca",
+      "verified": true
+    },
+    {
+      "certificate_id": "C06",
+      "file": "C06_cyclic_k4_fourier_ZGauss.json",
+      "sha256": "37a9d02e7809372c8e4574e212cc97dc70d6bc895ca93acaf3e5658cd00dfd86",
+      "verified": true
+    },
+    {
+      "certificate_id": "C07",
+      "file": "C07_cyclic_k3_fourier_ZEisen.json",
+      "sha256": "f11a89c1d4954cef173e233e4fa99ca55fdcef6da53ed8a099fd5c1fc7f7614d",
+      "verified": true
+    },
+    {
+      "certificate_id": "C08",
+      "file": "C08_sawtooth_collapse_theorem.json",
+      "sha256": "bc715e7c8f8779ad2d4cd57e9bad2fe88654eefc25d63720147389ca97e81a95",
+      "verified": true
+    },
+    {
+      "certificate_id": "C09",
+      "file": "C09_betti_zero_tree_rigidity.json",
+      "sha256": "e6ee2b6275ffb40a8fa0581d41385b521c2d824b3367c7cfd63b546e50a010cf",
+      "verified": true
+    },
+    {
+      "certificate_id": "C10",
+      "file": "C10_betti_positive_collapse_census.json",
+      "sha256": "21fe29d370e1476a768fa85a38cac5f01ba6e43ac991332ea633a75173ed5687",
+      "verified": true
+    },
+    {
+      "certificate_id": "C11",
+      "file": "C11_diameter_cheeger_lower_bound.json",
+      "sha256": "fd0d4d94c17329c157afa37a2796df0bebd43eafb9b16901eba32dfb7b2dac10",
+      "verified": true
+    },
+    {
+      "certificate_id": "C12",
+      "file": "C12_exact_cycle_chebyshev_spectra.json",
+      "sha256": "3b7e6d208d0ceb14249f31c052710b3fe5467cc2766afbef708c92a9e2068c19",
+      "verified": true
+    },
+    {
+      "certificate_id": "C13",
+      "file": "C13_kesten_mckay_infinite_trees.json",
+      "sha256": "9ade9ac6702a063943de21ef4ef01bb15a1c64ec0f8dfd2804a36c30e4e9adb3",
+      "verified": true
+    },
+    {
+      "certificate_id": "C14",
+      "file": "C14_amenable_Z_infinite_cover_collapse.json",
+      "sha256": "71404ab91cf39b0f91fd9c4894d9e8dc471c8018622452c149f728c097fec42e",
+      "verified": true
+    },
+    {
+      "certificate_id": "C15",
+      "file": "C15_nonabelian_dihedral_S3_lift.json",
+      "sha256": "41fb24784065ea33ce540058ca0bfc3a7ff11689c1dd2db0e779395f26f72762",
+      "verified": true
+    },
+    {
+      "certificate_id": "C16",
+      "file": "C16_ast_zero_float_audit.json",
+      "sha256": "979a9fa42b6615df463a0285ba37dbd5fab9c95658a3e9969b77cd6fac9122b7",
+      "verified": true
+    }
+  ],
+  "project": "covering-spectral-gap-dichotomy",
+  "schema": "airr-exact-q-manifest-v1",
+  "total_certificates": 16
+}

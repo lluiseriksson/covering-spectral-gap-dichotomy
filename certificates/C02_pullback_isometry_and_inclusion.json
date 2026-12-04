@@ -1,0 +1,16 @@
+{
+  "certificate_id": "C02",
+  "charpoly_K4": [
+    "0",
+    "-64",
+    "48",
+    "-12",
+    "1"
+  ],
+  "charpoly_divides_3cover": true,
+  "energy_scaling_exact": true,
+  "laplacian_intertwining_exact": true,
+  "norm_scaling_exact": true,
+  "title": "Finite k-Sheeted Pullback Isometry, Laplacian Intertwining & Spectral Inclusion",
+  "verified": true
+}

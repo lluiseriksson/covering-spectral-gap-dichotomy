@@ -1,0 +1,86 @@
+{
+  "certificate_id": "C13",
+  "title": "Kesten-McKay Non-Amenable Infinite Tree Bottom-of-Spectrum Law (d=2..10)",
+  "trees": [
+    {
+      "amenable": true,
+      "degree_d": 2,
+      "discriminant": 0,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "0"
+    },
+    {
+      "amenable": false,
+      "degree_d": 3,
+      "discriminant": 1,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "4/25",
+      "sqrt_dm1_upper_bracket": "71/50",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 4,
+      "discriminant": 4,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "13/25",
+      "sqrt_dm1_upper_bracket": "87/50",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 5,
+      "discriminant": 9,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "49/50",
+      "sqrt_dm1_upper_bracket": "201/100",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 6,
+      "discriminant": 16,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "38/25",
+      "sqrt_dm1_upper_bracket": "56/25",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 7,
+      "discriminant": 25,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "21/10",
+      "sqrt_dm1_upper_bracket": "49/20",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 8,
+      "discriminant": 36,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "27/10",
+      "sqrt_dm1_upper_bracket": "53/20",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 9,
+      "discriminant": 49,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "167/50",
+      "sqrt_dm1_upper_bracket": "283/100",
+      "strictly_positive": true
+    },
+    {
+      "amenable": false,
+      "degree_d": 10,
+      "discriminant": 64,
+      "exact_square_identity": true,
+      "lambda0_certified_lb": "199/50",
+      "sqrt_dm1_upper_bracket": "301/100",
+      "strictly_positive": true
+    }
+  ],
+  "verified": true
+}

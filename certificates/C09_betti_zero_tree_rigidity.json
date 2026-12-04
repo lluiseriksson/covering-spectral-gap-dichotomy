@@ -1,0 +1,47 @@
+{
+  "certificate_id": "C09",
+  "title": "Simply Connected Tree Rigidity (b_1(G) = 0 => Uniform Finite-Cover Spectral Gap)",
+  "trees": [
+    {
+      "b1": 0,
+      "connected_exact": true,
+      "diameter": 2,
+      "diameter_lower_bound": "1/6",
+      "m": 2,
+      "n": 3,
+      "tree": "P_3",
+      "uniform_finite_cover_gap_positive": true
+    },
+    {
+      "b1": 0,
+      "connected_exact": true,
+      "diameter": 3,
+      "diameter_lower_bound": "1/12",
+      "m": 3,
+      "n": 4,
+      "tree": "P_4",
+      "uniform_finite_cover_gap_positive": true
+    },
+    {
+      "b1": 0,
+      "connected_exact": true,
+      "diameter": 2,
+      "diameter_lower_bound": "1/8",
+      "m": 3,
+      "n": 4,
+      "tree": "K_{1,3}",
+      "uniform_finite_cover_gap_positive": true
+    },
+    {
+      "b1": 0,
+      "connected_exact": true,
+      "diameter": 2,
+      "diameter_lower_bound": "1/10",
+      "m": 4,
+      "n": 5,
+      "tree": "K_{1,4}",
+      "uniform_finite_cover_gap_positive": true
+    }
+  ],
+  "verified": true
+}

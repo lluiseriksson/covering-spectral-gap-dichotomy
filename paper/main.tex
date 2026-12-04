@@ -1,0 +1,192 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.72in,top=0.72in,bottom=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\columnsep}{0.24in}
+\setlength{\parskip}{2pt}
+
+\title{\textbf{Spectral Gap Lifting, Collapse, and the First-Betti-Number\\
+Dichotomy on Graph Coverings}}
+
+\author{Lluis Eriksson\thanks{Correspondence: \texttt{editor@airr.science}. Prepared with AI-assisted formalization and exact symbolic verification via Google Antigravity. Code and Lean 4 proofs are licensed under MIT; manuscript and figures under CC-BY-4.0.}\\
+\small AIRR Research --- \texttt{https://airr.science}}
+
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a unified algebraic and topological theory of spectral gap behavior under graph coverings $p:\hat G\to G$, resolving and extending the discrete analogue of MathOverflow \texttt{mo-306102}. First, using an exact sqrt-free Cauchy--Schwarz fiber-pushforward identity, we prove \emph{universal bottom-of-spectrum lifting}: for every graph covering (finite or infinite), $\lambda_0(\hat G)\ge \lambda_0(G)$. Second, for finite $k$-sheeted coverings of connected graphs, pullback isometry forces monotone non-expansion $\lambda_1(\hat G)\le \lambda_1(G)$ while preserving strict positivity $\lambda_1(\hat G)\ge (|\hat V|\,\hat D)^{-1}>0$. Third, we prove an exact \emph{First-Betti-Number Uniform Gap Dichotomy}: a finite connected graph $G$ admits a uniform positive spectral gap across all connected finite covers if and only if $b_1(G)=|E|-|V|+1=0$ (i.e., $G$ is a tree). Whenever $b_1(G)\ge 1$, an explicit zero-transcendental integer sawtooth wave on the $(4q)$-sheeted cyclic cover proves the sharp rational decay $\lambda_1(\hat G_{4q})\le 6/(|V|(2q^2+1)) = 48/(|V|(k^2+8))\to 0$. Fourth, we formalize exact representation-theoretic block diagonalizations: the Bilu--Linial 2-lift signed-Laplacian split $L_{\hat G_s}\cong L_G\oplus L_G^{(s)}$ (yielding an exhaustive 64-signing census of $K_4$ that isolates the 3-cube $Q_3$ as the unique optimal Ramanujan 2-lift with $\lambda_0(L_{K_4}^{(-1)})=2 > 3-\sqrt{5}$), cyclic $k$-lift Fourier decompositions over $\mathbb{Z}[i]$ ($k=4$) and $\mathbb{Z}[\zeta_3]$ ($k=3$), and a non-Abelian $S_3$ ($6$-sheeted) regular covering satisfying the exact Peter--Weyl identity $\chi_{L_{\hat G}}=\chi_{\mathrm{triv}}\chi_{\mathrm{sgn}}\chi_{\mathrm{std}}^2$. Finally, we contrast infinite coverings via the exact Kesten--McKay discriminant $d^2-4(d-1)=(d-2)^2>0$ ($d\ge 3$) versus amenable $\mathbb{Z}$-cover collapse $R_{\mathbb{Z}}(f_R)=6/(2R^2+1)\to 0$. All 26 core theorems are constructively verified in pure Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{-DwarningAsError=true}), accompanied by 16 AST-audited zero-float exact-$\mathbb{Q}$ certificates (\texttt{C01--C16}) and 60 adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction}
+Given a covering map $p:\hat M\to M$ of Riemannian manifolds or graphs, does a positive spectral gap lift from $M$ to $\hat M$? This question (\texttt{mo-306102}~\cite{mo306102}) admits two fundamentally distinct regimes that are frequently conflated:
+\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+\item \textbf{Bottom of spectrum $\lambda_0$ (infinite / non-compact regime):} $\lambda_0(G) = \inf_{f\ne 0}\mathcal{E}_G(f)/\|f\|_2^2$, which is strictly positive iff $G$ is non-amenable. Here, covering lifts \emph{monotonically preserve and can only increase} $\lambda_0$.
+\item \textbf{First nonzero eigenvalue $\lambda_1$ (finite / compact regime):} $\lambda_1(G) = \inf_{f\perp\mathbf{1}}\mathcal{E}_G(f)/\|f\|_2^2$. For any single finite connected cover, $\lambda_1(\hat G)>0$, yet covering lifts \emph{monotonically shrink} $\lambda_1(\hat G)\le \lambda_1(G)$, and the infimum over all finite covers collapses to $0$ precisely when $b_1(G)\ge 1$.
+\end{enumerate}
+
+We resolve both regimes constructively, uniting fiber-pushforward inequalities, Bilu--Linial signed Laplacians~\cite{bilu2006}, cyclotomic and non-Abelian Peter--Weyl voltage decompositions, and a zero-transcendental sawtooth collapse proof into a single machine-verified architecture.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_betti_sawtooth_dichotomy.png}
+\caption{\textbf{Finite-cover $\Theta(k^{-2})$ collapse and the first-Betti-number dichotomy.} (A) Log-log decay of the zero-transcendental sawtooth Rayleigh bound $48/(|V|(k^2+8))$ on cyclic covers of $K_4$ and $C_3$, exact cycle gaps $\lambda_1(C_{3k})=2(1-\cos\frac{2\pi}{3k})$, and the positive diameter floor $(|\hat V|\hat D)^{-1}>0$, contrasted with the constant tree gap $\lambda_1(P_4)=2-\sqrt{2}$. (B) Complete classification of all 6 connected graphs on $n=4$ vertices: trees ($b_1=0$) are spectrally rigid; cyclic graphs ($b_1\ge 1$) collapse as $O(k^{-2})$.}
+\label{fig:betti}
+\end{figure*}
+
+\section{Universal Pushforward Lifting and Pullback Monotonicity}
+
+Let $G=(V,E)$ be a graph with combinatorial Laplacian $(L_G f)(v)=\sum_{w\sim v}(f(v)-f(w))$ and Dirichlet energy $\mathcal{E}_G(f)=\sum_{\{u,v\}\in E}(f(u)-f(v))^2$. A map $p:\hat V\to V$ is a \emph{graph covering} if it is surjective and restricts to a bijection between the neighborhood of every $\hat u\in\hat V$ and the neighborhood of $p(\hat u)\in V$.
+
+\begin{theorem}[Universal Bottom-of-Spectrum Lifting]\label{thm:pushforward}
+Let $p:\hat G\to G$ be any graph covering (finite or infinite). For every finitely supported $f:\hat V\to\mathbb{R}$, the fiber-$\ell^2$ pushforward $g(v)=\bigl(\sum_{\hat u\in p^{-1}(v)} f(\hat u)^2\bigr)^{1/2}$ satisfies
+\[
+\|g\|_{\ell^2(G)}^2 = \|f\|_{\ell^2(\hat G)}^2 \quad\text{and}\quad \mathcal{E}_G(g) \le \mathcal{E}_{\hat G}(f).
+\]
+Consequently, $\lambda_0(\hat G)\ge \lambda_0(G)$ universally.
+\end{theorem}
+
+\begin{proof}
+For each edge $\{x,y\}\in E(G)$, the covering property induces a bijection $\pi:p^{-1}(x)\to p^{-1}(y)$ matching edges of $\hat G$ over $\{x,y\}$. Expanding over the fiber gives
+\begin{align*}
+\sum_{a\in p^{-1}(x)}\bigl(f(a)-f(\pi(a))\bigr)^2
+  &= g(x)^2 + g(y)^2 \\
+  &\quad - 2\sum_{a\in p^{-1}(x)} f(a)f(\pi(a)).
+\end{align*}
+By Cauchy--Schwarz, $\sum f(a)f(\pi(a))\le g(x)g(y)$, hence $(g(x)-g(y))^2\le \sum_{a\in p^{-1}(x)}(f(a)-f(\pi(a)))^2$. Summing over $\{x,y\}\in E(G)$ yields $\mathcal{E}_G(g)\le\mathcal{E}_{\hat G}(f)$. In Lean~4.36.0 (\texttt{fiber\_pushforward\_edge\_contraction}), we prove this entirely over $\mathbb{Z}$ via Lagrange's identity without square roots.
+\end{proof}
+
+\begin{proposition}[Finite $k$-Cover Pullback Monotonicity]\label{prop:pullback}
+If $p:\hat G\to G$ is a $k$-sheeted covering ($k\ge 1$) of finite connected graphs, then every base function $h:V\to\mathbb{R}$ pulls back to $h\circ p$ with $\mathcal{E}_{\hat G}(h\circ p)=k\,\mathcal{E}_G(h)$, $\|h\circ p\|_2^2=k\|h\|_2^2$, $\sum(h\circ p)=k\sum h$, and $L_{\hat G}(h\circ p)=(L_G h)\circ p$. Hence $\chi_{L_G}(t)\mid\chi_{L_{\hat G}}(t)$ in $\mathbb{Q}[t]$ and
+\[
+\frac{1}{|\hat V|\,\hat D} \le \lambda_1(\hat G) \le \lambda_1(G),
+\]
+where $\hat D = \operatorname{diam}(\hat G)$.
+\end{proposition}
+
+\section{First-Betti-Number Uniform Gap Dichotomy}
+
+While every single finite connected cover retains $\lambda_1(\hat G)>0$, uniformity across \emph{all} finite covers is governed sharply by the first Betti number $b_1(G)=|E|-|V|+1$.
+
+\begin{theorem}[Exact $b_1(G)$ Uniform Gap Dichotomy]\label{thm:betti}
+Let $G=(V,E)$ be a finite connected graph with $|V|=n\ge 2$. Then
+\[
+\inf_{\hat G\text{ conn.\ finite cover}}\lambda_1(\hat G) > 0 \iff b_1(G)=0\text{ ($G$ tree).}
+\]
+Moreover, whenever $b_1(G)\ge 1$, for every $q\ge 1$ there exists a connected $(4q)$-sheeted cyclic cover $\hat G_{4q}\to G$ satisfying the exact rational upper bound
+\begin{equation}\label{eq:sawtooth}
+\lambda_1(\hat G_{4q}) \le \frac{6}{n(2q^2+1)} = \frac{48}{n(k^2+8)} \qquad (k=4q).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $b_1(G)=0$, then $G$ is a tree (trivial fundamental group), so every connected covering is isomorphic to $G$ itself, giving uniform lower bound $\lambda_1(G)\ge (nD)^{-1}>0$. If $b_1(G)\ge 1$, pick a spanning tree $T\subset G$ and a non-tree edge $e_0=\{u_0,v_0\}\in E\setminus E(T)$. For $k=4q$, define the $\mathbb{Z}/k\mathbb{Z}$-voltage cover $\hat G_{4q}$ with $\alpha(e_0)=1$ and $\alpha(e)=0$ for all $e\ne e_0$; because $T$ is spanning and $1$ generates $\mathbb{Z}/k\mathbb{Z}$, $\hat G_{4q}$ is connected. Assign every vertex in sheet $j\in\{0,\dots,4q-1\}$ the pure integer sawtooth value
+\[
+c_q(j) = \begin{cases} j-q, & 0\le j\le 2q,\\ 3q-j, & 2q<j<4q. \end{cases}
+\]
+Every intra-sheet edge contributes $0$ to Dirichlet energy, while each of the $4q$ lifts of $e_0$ satisfies $(c_q((j+1)\bmod 4q)-c_q(j))^2=1$, giving $\mathcal{E}_{\hat G_{4q}}(c_q)=4q$. By symmetry $\sum_{j=0}^{4q-1} c_q(j)=0$, and by the pyramidal sum-of-squares identity (\texttt{sawtooth\_normSq\_algebraic}),
+\[
+\|c_q\|_{\ell^2(\hat G_{4q})}^2 = n\Bigl(2q^2 + 4\sum_{i=1}^{q-1}i^2\Bigr) = n\cdot\frac{4q^3+2q}{3}.
+\]
+Taking the Rayleigh quotient yields~\eqref{eq:sawtooth} with zero transcendental functions.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_bilu_linial_K4_census.png}
+\caption{\textbf{Bilu--Linial 2-lift spectral splitting and exhaustive $K_4$ census.} (A) All $2^6=64$ edge signings of $K_4$ partition into exactly three spectral classes of sizes $8$, $48$, and $8$ (Certificate~\texttt{C04}), isolating the all-minus $3$-cube lift $Q_3$ as the unique optimal Ramanujan 2-lift with $\lambda_0(L_{K_4}^{(-1)})=2 > 3-\sqrt{5}\approx 0.764$. (B) Exact even/odd decomposition $\sigma(L_{Q_3})=\sigma(L_{K_4})\sqcup\sigma(L_{K_4}^{(-1)})=\{0^1,4^3\}\sqcup\{2^3,6^1\}$.}
+\label{fig:bilu}
+\end{figure*}
+
+\section{Bilu--Linial, Cyclotomic, and Non-Abelian $S_3$ Decompositions}
+
+For regular $H$-coverings with finite voltage group $H$, Peter--Weyl representation theory block-diagonalizes $L_{\hat G}$ into twisted Laplacians $L_G^{(\rho)}$ indexed by irreducible representations $\rho\in\widehat{H}$:
+\begin{equation}\label{eq:pw}
+\chi_{L_{\hat G}}(t) = \prod_{\rho\in\widehat{H}} \bigl(\chi_{L_G^{(\rho)}}(t)\bigr)^{\dim\rho}.
+\end{equation}
+
+\begin{theorem}[Bilu--Linial 2-Lift Splitting \& Optimal $K_4$ Census]\label{thm:bilu}
+For any edge signing $s:E\to\{\pm 1\}$, decomposing $f=(f_+,f_-)$ into $S=f_++f_-$ and $D=f_+-f_-$ yields the exact per-edge identity
+\[
+2\,\mathcal{E}_{\hat G_s}(f) = \mathcal{E}_G(S) + \sum_{\{u,v\}\in E}(D_u - s_{uv}D_v)^2,
+\]
+whence $\sigma(L_{\hat G_s})=\sigma(L_G)\sqcup\sigma(L_G^{(s)})$ and $\lambda_1(\hat G_s)=\min(\lambda_1(G),\lambda_0(L_G^{(s)}))$. Exhaustive exact-$\mathbb{Q}$ enumeration of all $2^6=64$ signings of $K_4$ (Table~\ref{tab:k4}, Certificate~\texttt{C04}) yields exactly three spectral classes (sizes $8,48,8$), proving that the $3$-cube $Q_3$ (all-minus class) is the unique optimal 2-lift of $K_4$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive exact-$\mathbb{Q}$ census of all 64 edge signings of $K_4$ (Certificate~\texttt{C04}).}
+\label{tab:k4}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Signing Class & Count & Frust.\ $\triangle$ & $\det L_{K_4}^{(s)}$ & $\lambda_0(L_{K_4}^{(s)})$ \\
+\midrule
+Balanced ($2K_4$)       & 8  & 0 & 0  & $0$ \\
+Single-minus            & 48 & 2 & 32 & $3-\sqrt{5}\approx 0.764$ \\
+\textbf{All-minus ($Q_3$)} & \textbf{8} & \textbf{4} & \textbf{48} & \textbf{$2$ (optimal)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond $H=\mathbb{Z}/2\mathbb{Z}$, our exact-$\mathbb{Q}$ engine verifies~\eqref{eq:pw} with zero floating-point arithmetic across:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+\item \textbf{Cyclic $k=4$ over $\mathbb{Q}(i)$} (Certificate~\texttt{C06}): exact factorization on $C_{12}\to C_3$ and twisted $4$-covers of $K_4$.
+\item \textbf{Cyclic $k=3$ over $\mathbb{Q}(\zeta_3)$} (Certificate~\texttt{C07}): exact Eisenstein factorization on $C_9\to C_3$ and $3$-covers of $K_4$.
+\item \textbf{Non-Abelian $S_3$ ($6$-sheeted cover of $K_3$, $18$ vertices)} (Certificate~\texttt{C15}): using non-commuting generators $r=(012), s=(01)$ and the integral $2\mathrm{D}$ standard representation $R=\bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$, $S=\bigl(\begin{smallmatrix}-1&1\\0&1\end{smallmatrix}\bigr)$, Faddeev--LeVerrier verifies $\chi_{L_{\hat G}}(t)=\chi_{\mathrm{triv}}(t)\chi_{\mathrm{sgn}}(t)\chi_{\mathrm{std}}(t)^2$ identically in $\mathbb{Q}[t]$.
+\end{itemize}
+
+\section{Infinite Coverings: Kesten--McKay vs.\ Amenable Collapse}
+
+For infinite universal covers of $d$-regular finite graphs, spectral gap persistence is controlled by amenability:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+\item \textbf{Non-amenable $d$-regular infinite trees $T_d$ ($d\ge 3$):} The Kesten--McKay bottom of spectrum $\lambda_0(T_d)=d-2\sqrt{d-1}$ is strictly positive because its exact algebraic discriminant satisfies $d^2-4(d-1)=(d-2)^2\ge 1$ (\texttt{kesten\_mckay\_strict\_positivity}, Certificate~\texttt{C13}).
+\item \textbf{Amenable infinite cyclic cover $\mathbb{Z}$ ($d=2$):} The discriminant vanishes at $d=2$, and compactly supported tent functions $f_R(x)=\max(0,R-|x|)$ yield exact Rayleigh quotients $R_{\mathbb{Z}}(f_R)=6/(2R^2+1)\to 0$ (Certificate~\texttt{C14}).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_infinite_cover_kesten_mckay.png}
+\caption{\textbf{Infinite covering dichotomy.} (A) Exact Kesten--McKay bottom of spectrum $\lambda_0(T_d)=d-2\sqrt{d-1}$ and certified exact-$\mathbb{Q}$ lower bounds for $d=3\dots 10$, contrasted with amenable collapse at $d=2$ ($\mathbb{Z}$, $\Delta=(d-2)^2=0$). (B) Exact-$\mathbb{Q}$ tent-function Rayleigh quotients $6/(2R^2+1)$ on $\mathbb{Z}$ crossing strictly below the non-amenable $T_3$ spectral floor $3-2\sqrt{2}\approx 0.172$.}
+\label{fig:inf}
+\end{figure*}
+
+\section{Formal Verification and Reproducibility}
+
+All results are verified across three independent layers:
+\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+\item \textbf{Pure Lean~4.36.0 Kernel (\texttt{lean/CoveringSpectralGap.lean}):} 26 constructive theorems, zero Mathlib, compiled under \texttt{lean -DwarningAsError=true} with \texttt{0 sorry}, \texttt{0 grind}, and \texttt{0 Classical.choice}.
+\item \textbf{AST-Audited Exact-$\mathbb{Q}$ Verifier (\texttt{verify\_covering\_spectral\_gap.py}):} Pure stdlib exact $\mathbb{Q}[t]$, $\mathbb{Q}(i)$, and $\mathbb{Q}(\zeta_3)$ arithmetic, self-audited in Certificate~\texttt{C16} (0 floats, 0 \texttt{/}, 0 \texttt{**}), producing 16 canonical certificates \texttt{C01--C16} + SHA-256 \texttt{MANIFEST.json}.
+\item \textbf{Adversarial Test Suite (\texttt{tests/test\_adversarial.py}):} 60 \texttt{pytest} checks validating all certificates, Lean hygiene, AST purity, and adversarial perturbations.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{mo306102} ``Does a spectral gap lift to covering spaces?,'' MathOverflow Question 306102, 2018.
+\bibitem{bilu2006} Y.~Bilu and N.~Linial, ``Lifts, discrepancy and nearly optimal spectral gap,'' \emph{Combinatorica}, vol.~26, no.~5, pp.~495--519, 2006.
+\bibitem{kesten1959} H.~Kesten, ``Symmetric random walks on groups,'' \emph{Trans.\ Amer.\ Math.\ Soc.}, vol.~92, pp.~336--354, 1959.
+\bibitem{marcus2015} A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, ``Interlacing families I: Bipartite Ramanujan graphs of all degrees,'' \emph{Ann.\ of Math.}, vol.~182, no.~1, pp.~307--325, 2015.
+\bibitem{sunada1985} T.~Sunada, ``Riemannian coverings and isospectral manifolds,'' \emph{Ann.\ of Math.}, vol.~121, no.~1, pp.~169--186, 1985.
+\end{thebibliography}
+
+\end{document}

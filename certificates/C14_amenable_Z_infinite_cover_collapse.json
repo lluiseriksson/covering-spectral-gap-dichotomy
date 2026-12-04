@@ -1,0 +1,49 @@
+{
+  "certificate_id": "C14",
+  "records": [
+    {
+      "energy": "2",
+      "exact_match": true,
+      "norm_sq": "1",
+      "radius_R": 1,
+      "rayleigh_Z": "2"
+    },
+    {
+      "energy": "4",
+      "exact_match": true,
+      "norm_sq": "6",
+      "radius_R": 2,
+      "rayleigh_Z": "2/3"
+    },
+    {
+      "energy": "6",
+      "exact_match": true,
+      "norm_sq": "19",
+      "radius_R": 3,
+      "rayleigh_Z": "6/19"
+    },
+    {
+      "energy": "10",
+      "exact_match": true,
+      "norm_sq": "85",
+      "radius_R": 5,
+      "rayleigh_Z": "2/17"
+    },
+    {
+      "energy": "20",
+      "exact_match": true,
+      "norm_sq": "670",
+      "radius_R": 10,
+      "rayleigh_Z": "2/67"
+    },
+    {
+      "energy": "40",
+      "exact_match": true,
+      "norm_sq": "5340",
+      "radius_R": 20,
+      "rayleigh_Z": "2/267"
+    }
+  ],
+  "title": "Amenable Infinite Z-Cover Exact-Q Tent Rayleigh Collapse (lambda_0(Z) = 0)",
+  "verified": true
+}

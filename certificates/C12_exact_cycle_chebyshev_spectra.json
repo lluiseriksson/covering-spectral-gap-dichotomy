@@ -1,0 +1,54 @@
+{
+  "certificate_id": "C12",
+  "cycles": [
+    {
+      "cycle": "C_3",
+      "divides_charpoly_exact": true,
+      "lambda1_symbolic": "3",
+      "minimal_polynomial": [
+        "-3",
+        "1"
+      ]
+    },
+    {
+      "cycle": "C_4",
+      "divides_charpoly_exact": true,
+      "lambda1_symbolic": "2",
+      "minimal_polynomial": [
+        "-2",
+        "1"
+      ]
+    },
+    {
+      "cycle": "C_6",
+      "divides_charpoly_exact": true,
+      "lambda1_symbolic": "1",
+      "minimal_polynomial": [
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "cycle": "C_8",
+      "divides_charpoly_exact": true,
+      "lambda1_symbolic": "2 - sqrt(2)",
+      "minimal_polynomial": [
+        "2",
+        "-4",
+        "1"
+      ]
+    },
+    {
+      "cycle": "C_12",
+      "divides_charpoly_exact": true,
+      "lambda1_symbolic": "2 - sqrt(3)",
+      "minimal_polynomial": [
+        "1",
+        "-4",
+        "1"
+      ]
+    }
+  ],
+  "title": "Exact Algebraic Minimal Polynomials of Cycle Spectral Gaps C_3, C_4, C_6, C_8, C_12",
+  "verified": true
+}
